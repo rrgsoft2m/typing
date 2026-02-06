@@ -1,0 +1,143 @@
+/* On-Screen Keyboard Styles */
+#virtual-keyboard {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 10px;
+    background: #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+    /* Push to bottom if flex container allows */
+    user-select: none;
+}
+
+.kb-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.kb-key {
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-weight: bold;
+    font-size: 1rem;
+    color: #333;
+    box-shadow: 0 3px 0 #cbd5e1;
+    cursor: pointer;
+    transition: all 0.1s;
+    position: relative;
+    overflow: hidden;
+}
+
+.kb-key.wide-1 {
+    width: 60px;
+}
+
+.kb-key.wide-2 {
+    width: 80px;
+}
+
+.kb-key.space {
+    width: 300px;
+}
+
+/* Finger Zones Colors (Approximate based on touch typing) */
+.finger-pinky-left {
+    background-color: #fca5a5;
+    border-color: #ef4444;
+}
+
+/* Red-ish */
+.finger-ring-left {
+    background-color: #fdba74;
+    border-color: #f97316;
+}
+
+/* Orange-ish */
+.finger-middle-left {
+    background-color: #fde047;
+    border-color: #eab308;
+}
+
+/* Yellow-ish */
+.finger-index-left {
+    background-color: #86efac;
+    border-color: #22c55e;
+}
+
+/* Green-ish */
+
+.finger-index-right {
+    background-color: #93c5fd;
+    border-color: #3b82f6;
+}
+
+/* Blue-ish */
+.finger-middle-right {
+    background-color: #a5b4fc;
+    border-color: #6366f1;
+}
+
+/* Indigo-ish */
+.finger-ring-right {
+    background-color: #d8b4fe;
+    border-color: #a855f7;
+}
+
+/* Violet-ish */
+.finger-pinky-right {
+    background-color: #f9a8d4;
+    border-color: #ec4899;
+}
+
+/* Pink-ish */
+
+.kb-key:active,
+.kb-key.active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 #cbd5e1;
+    filter: brightness(0.9);
+}
+
+/* "Touch" overlay effect */
+.kb-key::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.1s;
+    pointer-events: none;
+}
+
+.kb-key.active::after {
+    transform: translate(-50%, -50%) scale(2);
+    /* Mimic finger press opacity */
+    background: rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] #virtual-keyboard {
+    background: #1e293b;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .kb-key {
+    color: #0f172a;
+    /* Keep text dark on colored keys */
+    box-shadow: 0 3px 0 #334155;
+}

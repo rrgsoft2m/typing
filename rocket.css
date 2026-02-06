@@ -1,0 +1,41 @@
+/* Rocket Projectile */
+.rocket {
+    position: absolute;
+    width: 20px;
+    height: 40px;
+    font-size: 24px;
+    line-height: 1;
+    text-align: center;
+    bottom: 0;
+    transform: translateX(-50%);
+    z-index: 6;
+    transition: top 0.2s linear;
+    pointer-events: none;
+    filter: drop-shadow(0 0 5px rgba(255, 100, 0, 0.8));
+}
+
+/* Update shatter to be more explosive */
+@keyframes explode {
+    0% {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateX(-50%) scale(1.4) rotate(10deg);
+        opacity: 0.8;
+        background-color: #f59e0b;
+    }
+
+    100% {
+        transform: translateX(-50%) scale(0) rotate(20deg);
+        opacity: 0;
+    }
+}
+
+.hit {
+    animation: explode 0.2s forwards;
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+    box-shadow: 0 0 15px var(--success-color);
+}

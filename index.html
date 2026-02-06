@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uchar Harflar - Yozish O'yini</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="logo-icon">⌨️</span>
+                <h1>Uchar<span class="highlight">Harflar</span></h1>
+            </div>
+
+            <div class="controls">
+                <div class="user-greeting" id="user-greeting"
+                    style="display: none; margin-right: 1rem; font-weight: 600;">
+                    Salom, <span id="player-name" class="highlight"></span>
+                </div>
+                <div class="language-selector">
+                    <button class="lang-btn active" data-lang="uz">UZ</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="ru">RU</button>
+                </div>
+                <button id="theme-toggle" class="icon-btn" aria-label="Mavzuni o'zgartirish">
+                    🌙
+                </button>
+            </div>
+        </header>
+
+        <!-- Game Settings (Visible when not playing) -->
+        <div id="game-settings" class="settings-panel">
+            <div class="setting-group">
+                <label>Qiyinlik:</label>
+                <div class="toggle-group" id="difficulty-select">
+                    <button class="toggle-btn" data-value="easy">Oson</button>
+                    <button class="toggle-btn active" data-value="medium">O'rta</button>
+                    <button class="toggle-btn" data-value="hard">Qiyin</button>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label>Vaqt:</label>
+                <div class="toggle-group" id="time-select">
+                    <button class="toggle-btn" data-value="30">30s</button>
+                    <button class="toggle-btn active" data-value="60">60s</button>
+                    <button class="toggle-btn" data-value="120">120s</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Stats -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="label">Vaqt</span>
+                <span class="value" id="time-display">60</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">Ball</span>
+                <span class="value" id="score-display">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">Tezlik</span>
+                <span class="value" id="wpm-display">0</span>
+            </div>
+        </div>
+
+        <!-- Game Area -->
+        <main id="game-container">
+            <div id="start-overlay" class="overlay visible">
+                <div class="overlay-content">
+                    <h2>Yozishga tayyormisiz?</h2>
+                    <p>Boshlash uchun <kbd>Space</kbd> ni bosing</p>
+                </div>
+            </div>
+
+            <div id="game-area">
+                <!-- Falling blocks will be injected here -->
+            </div>
+        </main>
+
+        <!-- Virtual Keyboard -->
+        <div id="virtual-keyboard">
+            <!-- Row 1 -->
+            <div class="kb-row">
+                <div class="kb-key finger-pinky-left" data-key="`">`</div>
+                <div class="kb-key finger-pinky-left" data-key="1">1</div>
+                <div class="kb-key finger-ring-left" data-key="2">2</div>
+                <div class="kb-key finger-middle-left" data-key="3">3</div>
+                <div class="kb-key finger-index-left" data-key="4">4</div>
+                <div class="kb-key finger-index-left" data-key="5">5</div>
+                <div class="kb-key finger-index-right" data-key="6">6</div>
+                <div class="kb-key finger-index-right" data-key="7">7</div>
+                <div class="kb-key finger-middle-right" data-key="8">8</div>
+                <div class="kb-key finger-ring-right" data-key="9">9</div>
+                <div class="kb-key finger-pinky-right" data-key="0">0</div>
+                <div class="kb-key finger-pinky-right" data-key="-">-</div>
+                <div class="kb-key finger-pinky-right" data-key="=">=</div>
+                <div class="kb-key finger-pinky-right wide-1" data-key="Backspace">⌫</div>
+            </div>
+            <!-- Row 2 -->
+            <div class="kb-row">
+                <div class="kb-key finger-pinky-left wide-1" data-key="Tab">Tab</div>
+                <div class="kb-key finger-pinky-left" data-key="q">Q</div>
+                <div class="kb-key finger-ring-left" data-key="w">W</div>
+                <div class="kb-key finger-middle-left" data-key="e">E</div>
+                <div class="kb-key finger-index-left" data-key="r">R</div>
+                <div class="kb-key finger-index-left" data-key="t">T</div>
+                <div class="kb-key finger-index-right" data-key="y">Y</div>
+                <div class="kb-key finger-index-right" data-key="u">U</div>
+                <div class="kb-key finger-middle-right" data-key="i">I</div>
+                <div class="kb-key finger-ring-right" data-key="o">O</div>
+                <div class="kb-key finger-pinky-right" data-key="p">P</div>
+                <div class="kb-key finger-pinky-right" data-key="[">[</div>
+                <div class="kb-key finger-pinky-right" data-key="]">]</div>
+                <div class="kb-key finger-pinky-right wide-1" data-key="\">\\</div>
+            </div>
+            <!-- Row 3 -->
+            <div class="kb-row">
+                <div class="kb-key finger-pinky-left wide-2" data-key="CapsLock">Caps</div>
+                <div class="kb-key finger-pinky-left" data-key="a">A</div>
+                <div class="kb-key finger-ring-left" data-key="s">S</div>
+                <div class="kb-key finger-middle-left" data-key="d">D</div>
+                <div class="kb-key finger-index-left" data-key="f">F</div>
+                <div class="kb-key finger-index-left" data-key="g">G</div>
+                <div class="kb-key finger-index-right" data-key="h">H</div>
+                <div class="kb-key finger-index-right" data-key="j">J</div>
+                <div class="kb-key finger-index-right" data-key="k">K</div>
+                <div class="kb-key finger-middle-right" data-key="l">L</div>
+                <div class="kb-key finger-ring-right" data-key=";">;</div>
+                <div class="kb-key finger-pinky-right" data-key="'">'</div>
+                <div class="kb-key finger-pinky-right wide-2" data-key="Enter">Enter</div>
+            </div>
+            <!-- Row 4 -->
+            <div class="kb-row">
+                <div class="kb-key finger-pinky-left wide-2" data-key="Shift">Shift</div>
+                <div class="kb-key finger-pinky-left" data-key="z">Z</div>
+                <div class="kb-key finger-ring-left" data-key="x">X</div>
+                <div class="kb-key finger-middle-left" data-key="c">C</div>
+                <div class="kb-key finger-index-left" data-key="v">V</div>
+                <div class="kb-key finger-index-left" data-key="b">B</div>
+                <div class="kb-key finger-index-right" data-key="n">N</div>
+                <div class="kb-key finger-index-right" data-key="m">M</div>
+                <div class="kb-key finger-middle-right" data-key=",">,</div>
+                <div class="kb-key finger-ring-right" data-key=".">.</div>
+                <div class="kb-key finger-pinky-right" data-key="/">/</div>
+                <div class="kb-key finger-pinky-right wide-2" data-key="Shift">Shift</div>
+            </div>
+            <!-- Row 5 -->
+            <div class="kb-row">
+                <div class="kb-key space" data-key=" ">Space</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="key-hints">
+                <span class="key-hint"><kbd>Space</kbd> Boshlash/Restart</span>
+                <span class="key-hint"><kbd>Esc</kbd> Pauza</span>
+            </div>
+            <div class="credits" style="margin-top: 1rem; font-size: 0.9rem;">
+                <a href="https://t.me/rrgfcoder" target="_blank"
+                    style="color: var(--primary-color); text-decoration: none; font-weight: 600;">
+                    RRG Soft tomonidan ishlab chiqarilgan
+                </a>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Name Input Modal -->
+    <div id="name-modal" class="modal visible" style="z-index: 200;">
+        <div class="modal-content">
+            <h2>Xush kelibsiz!</h2>
+            <p>Iltimos, ismingizni kiriting:</p>
+            <input type="text" id="username-input" placeholder="Ismingiz..." autocomplete="off">
+            <button id="save-name-btn" class="primary-btn">Saqlash</button>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="results-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="result-title">O'yin Tugadi!</h2>
+
+            <div class="result-grid">
+                <div class="result-card main-stat">
+                    <div class="stat-value highlight" id="final-wpm">0</div>
+                    <div class="stat-label">Tezlik (WPM)</div>
+                </div>
+                <div class="result-card main-stat">
+                    <div class="stat-value highlight" id="final-accuracy">0%</div>
+                    <div class="stat-label">Aniqlik</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="stat-value" id="final-correct">0</div>
+                    <div class="stat-label">To'g'ri</div>
+                </div>
+                <div class="result-card">
+                    <div class="stat-value" id="final-incorrect">0</div>
+                    <div class="stat-label">Xato</div>
+                </div>
+                <div class="result-card">
+                    <div class="stat-value" id="final-missed">0</div>
+                    <div class="stat-label">O'tkazib yuborildi</div>
+                </div>
+                <div class="result-card">
+                    <div class="stat-value" id="final-total">0</div>
+                    <div class="stat-label">Jami</div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button id="restart-btn" class="primary-btn">Qayta O'ynash</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

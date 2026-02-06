@@ -1,0 +1,22 @@
+/* Name Input Styles */
+#username-input {
+    width: 100%;
+    padding: 0.8rem;
+    margin: 1rem 0;
+    border: 2px solid var(--block-border);
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-family: var(--font-main);
+    background: var(--bg-color);
+    color: var(--text-color);
+    outline: none;
+}
+
+#username-input:focus {
+    border-color: var(--primary-color);
+}
+
+.user-greeting {
+    font-family: var(--font-main);
+    color: var(--secondary-color);
+}
